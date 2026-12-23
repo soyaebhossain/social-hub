@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const SESSION_COOKIE = "sh_session";
 /** Pages anyone may open without signing in. */
-const PUBLIC_PAGES = ["/login", "/setup", "/invite/", "/connect/", "/forgot", "/reset/", "/offline", "/privacy", "/data-deletion"];
+const PUBLIC_PAGES = ["/login", "/setup", "/invite/", "/connect/", "/forgot", "/reset/", "/offline", "/privacy", "/data-deletion", "/terms"];
 
 function hostOf(url: string | undefined, fallback: string) {
   try {
