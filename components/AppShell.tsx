@@ -236,6 +236,9 @@ export default function AppShell({ children }: { children: ReactNode }) {
       </nav>
       <div className="border-t border-slate-200 p-3">
         <UserMenu me={me} />
+        <p className="mt-2 px-2 text-[11px] text-slate-400">
+          <Link href="/privacy" className="hover:underline">Privacy</Link> · <Link href="/terms" className="hover:underline">Terms</Link> · <Link href="/data-deletion" className="hover:underline">Data deletion</Link>
+        </p>
       </div>
     </div>
   );

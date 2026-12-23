@@ -95,6 +95,9 @@ export function AuthCard({ title, subtitle, children, footer }: { title: string;
           {subtitle && <p className="mt-1.5 text-sm text-slate-500">{t(subtitle)}</p>}
           <div className="mt-8">{children}</div>
           {footer && <div className="mt-8 border-t border-slate-200 pt-5 text-sm text-slate-500">{footer}</div>}
+          <p className="mt-6 text-xs text-slate-400">
+            <a href="/privacy" className="hover:underline">Privacy</a> · <a href="/terms" className="hover:underline">Terms</a> · <a href="/data-deletion" className="hover:underline">Data deletion</a>
+          </p>
         </div>
       </main>
     </div>
