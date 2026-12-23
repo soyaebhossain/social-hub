@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* dark: utilities follow the .dark class on <html> (set from the theme toggle) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f7f8fa;
+  --foreground: #101828;
+  --card: #ffffff;
+  /* charts: one series hue (blue), recessive grid and axis */
+  --viz-1: #257de0;
+  --viz-grid: #e7e7e7;
+  --viz-axis: #c2c2c2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Latin text in Inter, Bangla falls through to Hind Siliguri */
+  --font-sans: var(--font-inter), var(--font-hind), system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), var(--font-hind), system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-indigo-500) 25%, transparent);
+}
+
+/* numbers line up in tables and stat tiles */
+table,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Dark mode without touching every component: the light and dark ends of the neutral
+ * scale trade places, light tints of the accent colours become dark tints, and dark
+ * accent text becomes light accent text. Buttons (accent 500-700 with white text) keep
+ * their colours, so they read the same in both themes.
+ */
+html.dark {
+  color-scheme: dark;
+  --background: #0d1117;
+  --foreground: #e6e9ef;
+  --card: #161b24;
+  --viz-1: #338ced;
+  --viz-grid: #2a303b;
+  --viz-axis: #474f5c;
+
+  --color-slate-50: oklch(12.9% 0.042 264.695);
+  --color-slate-950: oklch(98.4% 0.003 247.858);
+  --color-slate-100: oklch(20.8% 0.042 265.755);
+  --color-slate-900: oklch(96.8% 0.007 247.896);
+  --color-slate-200: oklch(27.9% 0.041 260.031);
+  --color-slate-800: oklch(92.9% 0.013 255.508);
+  --color-slate-300: oklch(37.2% 0.044 257.287);
+  --color-slate-700: oklch(86.9% 0.022 252.894);
+  --color-slate-400: oklch(55% 0.043 257.281);
+  --color-slate-600: oklch(75% 0.04 256.788);
+  --color-slate-500: oklch(66% 0.04 256.788);
+
+  --color-indigo-50: oklch(25% 0.06 281.288);
+  --color-indigo-100: oklch(30% 0.09 278.697);
+  --color-indigo-200: oklch(39.8% 0.12 277.366);
+  --color-emerald-50: oklch(25% 0.04 172.552);
+  --color-emerald-100: oklch(30% 0.06 168.94);
+  --color-emerald-200: oklch(40% 0.08 166.913);
+  --color-rose-50: oklch(25% 0.06 12.094);
+  --color-rose-100: oklch(32% 0.09 10.272);
+  --color-rose-200: oklch(42% 0.12 13.697);
+  --color-amber-50: oklch(26% 0.05 45.635);
+  --color-amber-100: oklch(32% 0.07 45.904);
+  --color-amber-200: oklch(42% 0.09 46.201);
+  --color-sky-50: oklch(26% 0.05 243.157);
+  --color-sky-200: oklch(40% 0.08 240.79);
+  --color-orange-50: oklch(26% 0.05 36.259);
+  --color-orange-200: oklch(42% 0.1 37.304);
+  --color-violet-50: oklch(26% 0.08 291.089);
+  --color-violet-200: oklch(40% 0.14 292.759);
+}
+
+html.dark .bg-white {
+  background-color: var(--card);
+}
+html.dark .bg-white\/80 {
+  background-color: color-mix(in oklab, var(--card) 85%, transparent);
+}
+
+/* accent text: dark shades on light tints become light shades on dark tints */
+html.dark .text-indigo-600,
+html.dark .text-indigo-700 {
+  color: var(--color-indigo-300);
+}
+html.dark .text-emerald-600,
+html.dark .text-emerald-700,
+html.dark .text-emerald-800 {
+  color: var(--color-emerald-300);
+}
+html.dark .text-rose-600,
+html.dark .text-rose-700,
+html.dark .text-rose-800 {
+  color: var(--color-rose-300);
+}
+html.dark .text-amber-700,
+html.dark .text-amber-800 {
+  color: var(--color-amber-300);
+}
+html.dark .text-sky-700 {
+  color: var(--color-sky-300);
+}
+html.dark .text-orange-700 {
+  color: var(--color-orange-300);
+}
+html.dark .text-violet-700 {
+  color: var(--color-violet-300);
+}
+html.dark .hover\:bg-white:hover {
+  background-color: var(--color-slate-100);
+}
+html.dark .ring-white {
+  --tw-ring-color: var(--card);
+}
+html.dark .focus-visible\:ring-offset-white:focus-visible {
+  --tw-ring-offset-color: var(--background);
+}
+/* thin scrollbars inside scroll areas */
+.scroll-thin {
+  scrollbar-width: thin;
+}
